@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arabic AI Photo Prompts | مكتبة برومبتات تعديل وتوليد الصور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-hover: #1a2338;
+      --border: #25304a;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --code-bg: #080b12;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      padding: 48px 0 32px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 70%);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 24px;
+      font-size: 1.05rem;
+    }
+
+    .header-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .btn-github:hover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    /* Controls: Search & Filter */
+    .controls {
+      margin: 30px 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 48px 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .categories {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-btn:hover {
+      color: var(--text);
+      border-color: #475569;
+    }
+
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    /* Grid & Cards */
+    .prompts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #3b82f680;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-tag {
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .prompt-block {
+      margin-top: 12px;
+    }
+
+    .prompt-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .prompt-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      position: relative;
+      word-break: break-word;
+    }
+
+    .prompt-box.en {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .copy-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .copy-btn.copied {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #60a5fa;
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .prompts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <span class="badge">مكتبة مفتوحة المصدر • MIT License</span>
+      <h1>Arabic AI Photo Prompts</h1>
+      <p>مجموعة منظمة من أوامر (Prompts) تعديل وتوليد الصور بالذكاء الاصطناعي باللغتين العربية والإنجليزية، جاهزة للنسخ بضغطة زر.</p>
+      <div class="header-links">
+        <a href="https://github.com/aliali2n/arabic-ai-photo-prompts" target="_blank" rel="noopener" class="btn-github">
+          ⭐ المستودع على GitHub
+        </a>
+        <a href="https://github.com/aliali2n/arabic-ai-photo-prompts/issues/new" target="_blank" rel="noopener" class="btn-github">
+          ➕ اقترح برومبت جديد
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="ابحث عن برومبت (مثال: بورتريه، إضاءة، خلفية، جودة، fashion...)"
+        />
+      </div>
+
+      <div class="categories" id="categoryButtons">
+        <!-- يتم توليد أزرار التصنيفات تلقائياً -->
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <span id="resultsCount">جاري التحميل...</span>
+      <span>يدعم النسخ السريع بالعربية والإنجليزية</span>
+    </div>
+
+    <section class="prompts-grid" id="promptsGrid"></section>
+
+    <div class="empty-state" id="emptyState">
+      <h3>لم يتم العثور على نتائج مطابقة</h3>
+      <p>جرّب البحث بكلمات أخرى أو اختر تصنيف "الكل".</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>مشروع مفتوح المصدر ضمن <a href="https://github.com/aliali2n/arabic-ai-photo-prompts" target="_blank">aliali2n/arabic-ai-photo-prompts</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // قاعدة بيانات البرومبتات (يمكنك الإضافة أو التعديل عليها بسهولة هنا)
+    const promptsData = [
+      {
+        id: 1,
+        title: "تحسين جودة الصورة والحفاظ على الملامح",
+        category: "Photo Enhancement",
+        categoryAr: "تحسين الجودة",
+        ar: "حسّن جودة الصورة ووضوحها مع الحفاظ على ملامح الشخص الأصلية وهويته وتفاصيل الوجه دون تغيير.",
+        en: "Improve the image quality while preserving the original person’s identity, facial features, proportions, and natural appearance."
+      },
+      {
+        id: 2,
+        title: "بورتريه سينمائي بإضاءة استوديو ناعمة",
+        category: "Face and Portrait Editing",
+        categoryAr: "البورتريه والوجه",
+        ar: "حوّل الصورة إلى بورتريه احترافي بإضاءة استوديو ناعمة وخلفية ضبابية دافئة مع الحفاظ التام على ملامح الوجه الواقعية وملمس البشرة الطبيعي.",
+        en: "Transform into a professional cinematic portrait with soft studio lighting, warm bokeh background, keeping exact facial features and natural skin texture."
+      },
+      {
+        id: 3,
+        title: "تغيير الخلفية إلى مكتب عصري",
+        category: "Background Replacement",
+        categoryAr: "تغيير الخلفية",
+        ar: "استبدل الخلفية بمكتب حديث بإضاءة نهارية طبيعية من نافذة كبيرة مع دمج الظلال والإضاءة على الشخص بشكل واقعي.",
+        en: "Replace the background with a modern minimalist office with natural daylight coming from a large window, matching shadows and lighting realistically on the subject."
+      },
+      {
+        id: 4,
+        title: "تصوير منتجات احترافي للإعلانات",
+        category: "Professional Photography",
+        categoryAr: "التصوير الاحترافي",
+        ar: "صورة إعلانية احترافية للمنتج على سطح حجري داكن مع قطرات ماء وإضاءة جانبية تبرز التفاصيل والانعكاسات بدقة عالية.",
+        en: "Commercial product photography on a dark slate surface with subtle water droplets, dramatic rim lighting highlighting textures and reflections, 85mm lens, sharp focus."
+      },
+      {
+        id: 5,
+        title: "جلسة تصوير أزياء بأسلوب المجلات",
+        category: "Fashion Photography",
+        categoryAr: "تصوير الأزياء",
+        ar: "لقطة أزياء عصرية بأسلوب مجلات الموضة العالمية، إضاءة متوازنة، ألوان غنية، وتفاصيل دقيقة للأقمشة مع الحفاظ على ملامح العارض.",
+        en: "Editorial fashion photography style, balanced studio lighting, rich color grading, crisp fabric texture details, preserving the model's exact facial identity."
+      },
+      {
+        id: 6,
+        title: "رفع دقة الصور القديمة وإزالة التشويش",
+        category: "Image Upscaling",
+        categoryAr: "رفع الدقة",
+        ar: "ارفع دقة الصورة إلى 4K وأزل التشويش والضبابية وأصلح التفاصيل الدقيقة في العينين والشعر والملابس دون مظهر اصطناعي.",
+        en: "Upscale image to 4K resolution, denoise and deblur, restore fine details in eyes, hair, and clothing naturally without over-smoothing or artificial artifacts."
+      }
+    ];
+
+    const categories = [
+      { id: "all", label: "الكل" },
+      { id: "Photo Enhancement", label: "تحسين الجودة" },
+      { id: "Face and Portrait Editing", label: "البورتريه والوجه" },
+      { id: "Background Replacement", label: "تغيير الخلفية" },
+      { id: "Professional Photography", label: "التصوير الاحترافي" },
+      { id: "Fashion Photography", label: "تصوير الأزياء" },
+      { id: "Image Upscaling", label: "رفع الدقة" }
+    ];
+
+    let activeCategory = "all";
+    let searchQuery = "";
+
+    const categoryButtonsContainer = document.getElementById("categoryButtons");
+    const promptsGrid = document.getElementById("promptsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const resultsCount = document.getElementById("resultsCount");
+    const emptyState = document.getElementById("emptyState");
+
+    function renderCategories() {
+      categoryButtonsContainer.innerHTML = categories
+        .map(
+          (cat) => `
+          <button
+            class="cat-btn ${activeCategory === cat.id ? "active" : ""}"
+            data-category="${cat.id}"
+          >
+            ${cat.label}
+          </button>
+        `
+        )
+        .join("");
+
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.category;
+          renderCategories();
+          renderPrompts();
+        });
+      });
+    }
+
+    function copyText(text, buttonElement) {
+      navigator.clipboard.writeText(text).then(() => {
+        const originalHTML = buttonElement.innerHTML;
+        buttonElement.classList.add("copied");
+        buttonElement.innerHTML = "✓ تم النسخ";
+
+        setTimeout(() => {
+          buttonElement.classList.remove("copied");
+          buttonElement.innerHTML = originalHTML;
+        }, 1600);
+      });
+    }
+
+    function renderPrompts() {
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = promptsData.filter((item) => {
+        const matchesCategory =
+          activeCategory === "all" || item.category === activeCategory;
+        const matchesSearch =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.ar.toLowerCase().includes(q) ||
+          item.en.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.categoryAr.toLowerCase().includes(q);
+
+        return matchesCategory && matchesSearch;
+      });
+
+      resultsCount.textContent = `عدد البرومبتات المعروضة: ${filtered.length}`;
+
+      if (filtered.length === 0) {
+        promptsGrid.innerHTML = "";
+        emptyState.style.display = "block";
+        return;
+      }
+
+      emptyState.style.display = "none";
+      promptsGrid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="card">
+            <div>
+              <div class="card-header">
+                <h2 class="card-title">${item.title}</h2>
+                <span class="card-tag">${item.categoryAr}</span>
+              </div>
+
+              <div class="prompt-block">
+                <div class="prompt-label">
+                  <span>البرومبت بالعربية</span>
+                  <button class="copy-btn" data-type="ar" data-id="${item.id}">📋 نسخ</button>
+                </div>
+                <div class="prompt-box">${item.ar}</div>
+              </div>
+
+              <div class="prompt-block">
+                <div class="prompt-label">
+                  <span>English Prompt</span>
+                  <button class="copy-btn" data-type="en" data-id="${item.id}">📋 Copy</button>
+                </div>
+                <div class="prompt-box en">${item.en}</div>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const type = btn.dataset.type;
+          const promptObj = promptsData.find((p) => p.id === id);
+          if (promptObj) {
+            copyText(promptObj[type], btn);
+          }
+        });
+      });
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderPrompts();
+    });
+
+    renderCategories();
+    renderPrompts();
+  </script>
+</body>
+</html>
