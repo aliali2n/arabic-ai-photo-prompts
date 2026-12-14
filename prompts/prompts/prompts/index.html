@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arabic AI Prompts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10121a;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:55px 15px;background:linear-gradient(135deg,#242c55,#713f91)}
+header h1{font-size:32px;margin:0 0 12px}
+header p{color:#e1dcf5}
+main{max-width:850px;margin:30px auto;padding:15px}
+input{width:100%;padding:16px;border:1px solid #444;border-radius:12px;background:#202432;color:white;font-size:16px}
+.card{background:#1c2130;padding:20px;border-radius:14px;margin:18px 0;border:1px solid #34394b}
+.card h2{font-size:20px;color:#bca7ff}
+.card p{line-height:1.9;color:#ddd}
+button{background:#7556d8;color:white;border:0;padding:11px 18px;border-radius:9px;cursor:pointer;font-size:14px}
+button:hover{background:#9277ee}
+footer{text-align:center;padding:30px;color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>Arabic AI Prompts</h1>
+<p>مكتبة البرومبتات الاحترافية للذكاء الاصطناعي</p>
+</header>
+<main>
+<input id="search" placeholder="ابحث عن برومبت...">
+<div id="prompts">
+<div class="card">
+<h2>تحسين جودة الصور</h2>
+<p>حسّن وضوح الصورة والإضاءة والتفاصيل مع الحفاظ الكامل على هوية الشخص وملامح وجهه الأصلية دون تغيير.</p>
+<button onclick="copyText(this)">نسخ البرومبت</button>
+</div>
+<div class="card">
+<h2>الحفاظ على ملامح الوجه</h2>
+<p>حافظ على هوية الشخص وملامح وجهه الأصلية بدقة، بما فيها العيون والأنف والشفاه والفك ولون البشرة.</p>
+<button onclick="copyText(this)">نسخ البرومبت</button>
+</div>
+<div class="card">
+<h2>استبدال الخلفية</h2>
+<p>استبدل خلفية الصورة ببيئة واقعية واحترافية مع الحفاظ على الشخص الأصلي وملامحه وملابسه ووضعية جسمه.</p>
+<button onclick="copyText(this)">نسخ البرومبت</button>
+</div>
+<div class="card">
+<h2>Professional Portrait</h2>
+<p>Create a professional portrait with natural lighting, realistic skin texture and accurate facial details.</p>
+<button onclick="copyText(this)">Copy Prompt</button>
+</div>
+</div>
+</main>
+<footer>Arabic AI Prompts · Open Source Project</footer>
+<script>
+function copyText(button){
+const text=button.parentElement.querySelector('p').innerText;
+navigator.clipboard.writeText(text).then(()=>{
+button.innerText='تم النسخ ✓';
+setTimeout(()=>button.innerText='نسخ البرومبت',1500);
+}).catch(()=>alert('تعذر النسخ، حاول من متصفح آخر'));
+}
+document.getElementById('search').addEventListener('input',function(){
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(this.value.toLowerCase())?'block':'none';
+});
+});
+</script>
+</body>
+</html>
